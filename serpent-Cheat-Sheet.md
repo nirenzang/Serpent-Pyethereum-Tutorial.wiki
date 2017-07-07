@@ -85,15 +85,6 @@ From there, given any variable containing an address, you can do `x.double(arg1)
 * `data=x`, `datasz=5` - call the function with 5 values from the array `x`; note that this replaces other function arguments. `data` without `datasz` is illegal
 * `outsz=7` - by default, Serpent processes the output of a function by taking the first 32 bytes and returning it as a value. However, if `outsz` is used as here, the function will instead return an array containing 7 values; if you type `y = x.fun(arg1, outsz=7)` then you will be able to access the output via `y[0]`, `y[1]`, etc.
 
-Another similar operation to `create` is `inset('filename')`, which simply puts code into a particular place without adding a separate contract.
-
-returnten.se
-
-	inset('mul2.se')
-	
-	def returnten():
-	    return(self.double(5))
-
 To call other contracts on the blockchain, see `Examples/3.call_another_contract.py` in this repository as a minimum working example.
 
 ### Storage data structures
@@ -302,11 +293,5 @@ There are also special commands for a few crypto operations; particularly:
 * `Invalid argument count or LLL function` usually means you just called foo() instead of `self.foo()`.
 
 * Sometimes you may be intending to use unsigned operators. eg div() and lt() instead of '/' and '<'.
-
-* To upgrade Serpent, you may need to do `pip uninstall ethereum-serpent` and `python setup.py install`. (Avoid `pip install ethereum-serpent` since it will get from PyPI which is probably old.) (Also avoid using the master branch, which is probably even older than the PyPI version; use the develop branch instead.)
-
-* When calling abi_contract(), if you get this type of error `Exception: Error (file "main", line 1, char 5): Invalid object member (ie. a foo.bar not mapped to anything)` make sure you are specifying correct path to the file you are compiling.
-
-* If you get a core dump when calling `abi_contract()`, check that you do not have functions with the same name.
 
 * Be careful that if your flow requires going through a number of contracts, that someone can't just directly short-circuit and call one of your latter contracts with data they've manipulated elsewhere. Example: If you have contract C which gives someone ether, but relies on computation from Contract A->B->C, that someone can't just call B or C to give themselves ether.
